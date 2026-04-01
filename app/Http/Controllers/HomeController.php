@@ -20,9 +20,19 @@ class HomeController extends Controller
                         ->latest('published_at')
                         ->first();
 
-        // 3. Best Picks (Products) to feature
-        $featuredProducts = Product::where('status', 'published')->with('affiliateLinks')->take(4)->get();
+        // 3. Latest Reviews (Products) for the grid
+        $latestProducts = Product::where('status', 'published')->orderByDesc('created_at')->take(8)->get();
 
-        return view('home', compact('categories', 'heroPost', 'featuredProducts'));
+        // 4. Comparison Table Products (Top 3 Rated)
+        $comparisonProducts = Product::where('status', 'published')->orderByDesc('rating')->take(3)->get();
+
+        // 5. Latest Blogs
+        $latestPosts = Post::where('status', 'published')
+                        ->with('author', 'categories')
+                        ->latest('published_at')
+                        ->take(3)
+                        ->get();
+
+        return view('home', compact('categories', 'heroPost', 'latestProducts', 'comparisonProducts', 'latestPosts'));
     }
 }

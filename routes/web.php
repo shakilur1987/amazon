@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
@@ -11,10 +13,19 @@ use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\TeamController;
 use App\Http\Controllers\Admin\AiSettingsController;
+use App\Http\Controllers\Admin\SettingController;
 
 // Public Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/product/{slug}', [ProductController::class, 'show'])->name('product.show');
+
+// Blog Routes
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+
+// Review Routes
+Route::get('/reviews', [ReviewController::class, 'index'])->name('reviews.index');
+Route::get('/reviews/{slug}', [ReviewController::class, 'show'])->name('reviews.show');
 
 // Admin Redirect
 Route::get('/admin', function () {
@@ -61,6 +72,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
             // AI Content Engine Settings
             Route::get('settings/ai', [AiSettingsController::class, 'index'])->name('settings.ai');
             Route::post('settings/ai', [AiSettingsController::class, 'update'])->name('settings.ai.update');
+
+            // Platform Settings
+            Route::get('settings/platform', [SettingController::class, 'index'])->name('settings.platform');
+            Route::post('settings/platform', [SettingController::class, 'update'])->name('settings.platform.update');
+            Route::post('settings/clear-cache', [SettingController::class, 'clearCache'])->name('settings.clear_cache');
         });
     });
 });

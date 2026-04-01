@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('settings', function (Blueprint $table) {
             $table->id();
             $table->string('key')->unique();
+            $table->text('value')->nullable();
+            $table->string('type')->default('text');
             $table->text('encrypted_value')->nullable();
             $table->timestamps();
         });

@@ -1,114 +1,128 @@
 @extends('layouts.app')
 
-@push('title', $product->name . ' Review')
-@push('meta_description', Str::limit($product->short_description ?? $product->description, 150))
-
 @section('content')
-<main class="bg-slate-50 min-h-screen py-10 lg:py-16">
-    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Breadcrumbs -->
-        <nav class="flex items-center text-sm font-medium text-slate-500 mb-8" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}" class="hover:text-rose-600 transition-colors">Home</a>
-            <svg class="h-4 w-4 mx-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-            <span class="text-slate-800" aria-current="page">{{ Str::limit($product->name, 40) }}</span>
-        </nav>
+    @php
+        // ডেটা না থাকলেও যেন এরর না দেয় তার জন্য ডিফেন্সিভ চেক
+        $rating = (float) ($product->rating ?? 0);
+        $pros = is_array($product->pros) ? $product->pros : (json_decode($product->pros, true) ?? []);
+        $cons = is_array($product->cons) ? $product->cons : (json_decode($product->cons, true) ?? []);
+        $specs = is_array($product->specifications) ? $product->specifications : (json_decode($product->specifications, true) ?? []);
+        $related = isset($relatedProducts) ? $relatedProducts : collect();
+    @endphp
 
-        <!-- Product Hero: Gallery and Short Description -->
-        <div class="flex flex-col md:flex-row gap-8 items-start bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-10" x-data="{ 
-            activeImage: '{{ $product->featuredImage ? asset('storage/' . $product->featuredImage->path) : ($product->featured_image_url ?: '') }}',
-            images: [
-                @if($product->featuredImage) { url: '{{ asset('storage/' . $product->featuredImage->path) }}', alt: '{{ $product->featuredImage->alt_text }}' }, @endif
-                @if($product->featured_image_url) { url: '{{ $product->featured_image_url }}', alt: '{{ $product->name }}' }, @endif
-                @foreach($product->gallery as $img)
-                    { url: '{{ asset('storage/' . $img->path) }}', alt: '{{ $img->alt_text }}' },
-                @endforeach
-            ]
-        }">
-            <!-- Left: Gallery Carousel -->
-            <div class="w-full md:w-1/2 space-y-4">
-                <div class="aspect-square bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-center overflow-hidden p-4 group relative">
-                    <template x-if="activeImage">
-                        <img :src="activeImage" class="max-w-full max-h-full object-contain mix-blend-multiply transition-all duration-500 transform group-hover:scale-105">
-                    </template>
-                    <template x-if="!activeImage">
-                         <div class="flex items-center justify-center w-full h-full text-slate-300">
-                            <svg class="w-20 h-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        </div>
-                    </template>
-                </div>
-                
-                <!-- Thumbnails -->
-                <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide" x-show="images.length > 1">
-                    <template x-for="img in images" :key="img.url">
-                        <button @click="activeImage = img.url" 
-                                class="w-16 h-16 rounded-lg border-2 flex-shrink-0 transition-all overflow-hidden bg-white"
-                                :class="activeImage === img.url ? 'border-rose-600 ring-2 ring-rose-100 shadow-sm' : 'border-slate-100 hover:border-slate-300'">
-                            <img :src="img.url" class="w-full h-full object-cover">
-                        </button>
-                    </template>
-                </div>
-            </div>
+    <div class="bg-[#0f172a] min-h-screen text-slate-300 font-sans pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <nav class="flex text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-6 gap-2">
+                <a href="/" class="hover:text-blue-500 transition">Home</a>
+                <span>/</span>
+                <span class="text-slate-400 font-bold italic">Expert Review</span>
+            </nav>
+            <h1 class="text-4xl lg:text-7xl font-black text-white leading-tight tracking-tighter">
+                {{ $product->name ?? $product->title }}
+            </h1>
+        </div>
 
-            <!-- Right: Content -->
-            <div class="w-full md:w-1/2">
-                <h1 class="text-3xl lg:text-4xl font-black text-slate-900 mb-4 leading-tight">{{ $product->name }}</h1>
-                @if($product->brand)
-                    <p class="text-sm font-bold text-rose-600 uppercase tracking-widest mb-4">By {{ $product->brand }}</p>
-                @endif
-
-                @if($product->short_description)
-                    <p class="text-lg text-slate-600 leading-relaxed font-medium mb-6">
-                        {{ $product->short_description }}
-                    </p>
-                @endif
-
-                <div class="flex flex-wrap gap-4 items-center mt-6">
-                    <a href="{{ $product->amazon_url ?? ($product->affiliateLinks->first()?->url ?? '#') }}" 
-                       target="_blank" 
-                       rel="nofollow sponsored"
-                       class="bg-amber-400 hover:bg-amber-500 text-amber-950 font-black py-3 px-8 rounded-xl shadow-lg transition-all transform hover:-translate-y-1 flex items-center gap-2">
-                        Check Current Price
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <div class="relative bg-white/5 p-4 rounded-[3rem] border border-white/10 shadow-2xl overflow-hidden">
+                        <img src="{{ asset('storage/' . $product->image) }}" alt="Product Image"
+                            class="w-full h-auto rounded-[2.5rem] object-cover shadow-2xl">
+                    </div>
+                    <a href="{{ $product->affiliate_link ?? $product->amazon_link }}" target="_blank"
+                        rel="nofollow sponsored"
+                        class="flex items-center justify-center gap-3 bg-orange-500 hover:bg-orange-600 text-white font-black py-6 rounded-2xl shadow-2xl shadow-orange-500/20 transition-all uppercase tracking-widest text-sm w-full">
+                        Check Price on Amazon
                     </a>
                 </div>
-            </div>
-        </div>
 
-        <!-- Verdict Box -->
-        <x-product-verdict-box :product="$product" />
-
-        <!-- Detailed Description -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 lg:p-12 mb-10 prose prose-slate prose-lg max-w-none prose-headings:font-extrabold prose-a:text-rose-600 hover:prose-a:text-rose-700">
-            <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Detailed Overview</h2>
-            
-            @if($product->full_description)
-                {!! $product->full_description !!}
-            @else
-                <p class="text-slate-700 leading-relaxed text-lg">{{ $product->description }}</p>
-                <p class="text-slate-700 leading-relaxed text-lg mt-4">We are currently updating our deeper analysis on this model. The key specifications and features listed above provide our preliminary assessment based on standard testing models in an American-market context.</p>
-            @endif
-        </div>
-
-        <!-- Specifications Table -->
-        @if($product->specifications && count($product->specifications) > 0)
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 lg:p-12 mb-10">
-                <h3 class="text-2xl font-extrabold text-slate-900 mb-6">Technical Specifications</h3>
-                <div class="overflow-hidden ring-1 ring-slate-200 rounded-lg">
-                    <table class="min-w-full divide-y divide-slate-200">
-                        <tbody class="divide-y divide-slate-100 bg-white">
-                            @foreach($product->specifications as $key => $value)
-                                <tr class="hover:bg-slate-50 transition-colors">
-                                    <th scope="row" class="py-4 pl-4 pr-3 text-sm font-bold text-slate-900 sm:pl-6 bg-slate-50/50 w-1/3">{{ $key }}</th>
-                                    <td class="py-4 pl-4 pr-3 text-sm text-slate-700 sm:pl-6">{{ is_array($value) ? implode(', ', $value) : $value }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                <div class="lg:col-span-7">
+                    <div
+                        class="bg-white/5 p-10 lg:p-14 rounded-[3rem] border border-white/10 shadow-2xl h-full flex flex-col justify-center space-y-8 relative overflow-hidden">
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="text-[11px] font-black uppercase tracking-[0.4em] text-blue-400">The Verdict</span>
+                            <div
+                                class="bg-[#0f172a]/80 px-6 py-4 rounded-3xl border border-white/10 shadow-2xl flex items-baseline gap-2">
+                                <span
+                                    class="text-6xl font-black text-white leading-none">{{ number_format($rating, 1) }}</span>
+                                <span class="text-xs font-bold text-slate-500 uppercase">/ 10</span>
+                            </div>
+                        </div>
+                        <p class="text-3xl lg:text-4xl font-bold text-white leading-[1.3] relative z-10 italic">
+                            "{{ $product->verdict ?? $product->short_description }}"
+                        </p>
+                    </div>
                 </div>
             </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                <div class="bg-emerald-500/5 border border-emerald-500/10 rounded-[3rem] p-10 lg:p-14 space-y-8">
+                    <h3 class="text-emerald-400 font-black uppercase tracking-widest text-xs">The Upside</h3>
+                    <ul class="space-y-6">
+                        @if(isset($pros) && count($pros) > 0)
+                            @foreach($pros as $pro)
+                                <li class="font-bold text-white flex items-start gap-4 text-xl">
+                                    <span class="text-emerald-500 mt-1">✔</span>
+                                    <span>{{ $pro }}</span>
+                                </li>
+                            @endforeach
+                        @endif
+                    </ul>
+                </div>
+                <div class="bg-rose-500/5 border border-rose-500/10 rounded-[3rem] p-10 lg:p-14 space-y-8">
+                    <h3 class="text-rose-400 font-black uppercase tracking-widest text-xs">The Downside</h3>
+                    <ul class="space-y-6">
+                        @if(isset($cons) && count($cons) > 0)
+                            @foreach($cons as $con)
+                                <li class="font-bold text-slate-400 flex items-start gap-4 text-xl">
+                                    <span class="text-rose-500 mt-1">✘</span>
+                                    <span>{{ $con }}</span>
+                                </li>
+                            @endforeach
+                        @endif
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-white/5">
+            <div class="prose prose-invert prose-2xl max-w-none text-slate-400 font-sans">
+                {!! $product->full_description ?? $product->description !!}
+            </div>
+        </article>
+
+        @if(isset($related) && $related->count() > 0)
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-white/5">
+                <h2 class="text-3xl lg:text-4xl font-black text-white mb-14 tracking-tight text-center italic">More Lab Reports
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    @foreach($related as $item)
+                        @if($item->id !== $product->id)
+                            <a href="{{ route('product.show', $item->slug) }}"
+                                class="group bg-white/5 p-6 rounded-[2.5rem] border border-white/5 hover:border-blue-400/40 transition-all duration-500">
+                                <img src="{{ asset('storage/' . $item->image) }}"
+                                    class="w-full h-56 object-cover rounded-3xl mb-6 grayscale group-hover:grayscale-0 transition duration-700">
+                                <h4 class="font-black text-white text-xl mb-3 group-hover:text-blue-400 transition-colors truncate">
+                                    {{ $item->name ?? $item->title }}</h4>
+                                <div
+                                    class="flex items-center justify-between text-[11px] font-black uppercase tracking-widest text-slate-500">
+                                    <span>Score</span>
+                                    <span class="text-white bg-blue-500/20 px-3 py-1 rounded-lg">{{ number_format($item->rating, 1) }} /
+                                        10</span>
+                                </div>
+                            </a>
+                        @endif
+                    @endforeach
+                </div>
+            </section>
         @endif
-        
-    </article>
-</main>
+
+        <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5 text-center">
+            <p class="text-[11px] font-black text-slate-500 uppercase tracking-[0.2em]">
+                Affiliate Disclosure: As an Amazon Associate, we earn from qualifying purchases.
+            </p>
+        </footer>
+    </div>
 @endsection

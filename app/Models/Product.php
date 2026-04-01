@@ -8,29 +8,29 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
+use App\Traits\HasSlug;
+use App\Models\Setting;
 
 class Product extends Model
 {
-    use HasFactory;
+    use HasFactory, HasSlug;
 
-    public static function generateUniqueSlug(string $name, int $ignoreId = 0): string
+    protected function getSlugSource(): string
     {
-        $slug = \Illuminate\Support\Str::slug($name);
-        $originalSlug = $slug;
-        $counter = 1;
-
-        while (static::where('slug', $slug)->where('id', '!=', $ignoreId)->exists()) {
-            $slug = $originalSlug . '-' . $counter;
-            $counter++;
-        }
-
-        return $slug;
+        return $this->name;
     }
+
+    protected function getSlugSourceColumn(): string
+    {
+        return 'name';
+    }
+
     protected $fillable = [
         'name', 'status', 'slug', 'description', 'specifications',
-        'featured_image_url', 'featured_image_id', 'is_fba',
+        'featured_image_url', 'featured_image_id', 'is_fba', 'is_featured',
         'brand', 'asin', 'short_description', 'full_description',
-        'key_features', 'pros', 'cons', 'rating', 'verdict', 'image_prompt', 'amazon_url'
+        'key_features', 'pros', 'cons', 'rating', 'verdict', 'image_prompt', 'amazon_url',
+        'performance_score', 'value_score', 'design_score'
     ];
 
     protected function casts(): array
@@ -42,6 +42,9 @@ class Product extends Model
             'cons' => 'array',
             'is_fba' => 'boolean',
             'rating' => 'decimal:2',
+            'performance_score' => 'decimal:1',
+            'value_score' => 'decimal:1',
+            'design_score' => 'decimal:1',
         ];
     }
 
@@ -73,5 +76,23 @@ class Product extends Model
     public function gallery(): BelongsToMany
     {
         return $this->belongsToMany(Media::class, 'product_media')->withPivot('sort_order')->orderByPivot('sort_order')->withTimestamps();
+    }
+
+    /**
+     * Get the Amazon URL with the Associate ID if applicable.
+     */
+    public function getAmazonLinkAttribute(): string
+    {
+        $url = $this->amazon_url ?? ($this->affiliateLinks->first()?->url ?? '#');
+        $tag = Setting::get('amazon_associate_id');
+
+        if ($tag && (str_contains($url, 'amazon.com') || str_contains($url, 'amzn.to'))) {
+            if (!str_contains($url, 'tag=')) {
+                $separator = str_contains($url, '?') ? '&' : '?';
+                return $url . $separator . 'tag=' . $tag;
+            }
+        }
+
+        return $url;
     }
 }

@@ -9,9 +9,21 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 
+use App\Traits\HasSlug;
+
 class Post extends Model
 {
-    use HasFactory;
+    use HasFactory, HasSlug;
+
+    protected function getSlugSource(): string
+    {
+        return $this->title;
+    }
+
+    protected function getSlugSourceColumn(): string
+    {
+        return 'title';
+    }
 
     protected $fillable = [
         'user_id',

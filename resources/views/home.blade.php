@@ -1,123 +1,282 @@
 @extends('layouts.app')
 
+@section('title', 'Find the Best Products for Your Needs')
+
 @section('content')
+<div class="bg-white dark:bg-navy min-h-screen">
+    
     <!-- Hero Section -->
-    <section class="relative bg-slate-900 overflow-hidden isolate shadow-inner">
-        <!-- Abstract gradient background -->
-        <div class="absolute inset-0 bg-gradient-to-br from-rose-800/40 via-slate-900 to-indigo-900/20 -z-10"></div>
-        <!-- Light flare -->
-        <div class="absolute -top-40 -right-40 w-96 h-96 bg-rose-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -z-10 animate-pulse"></div>
+    <section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+        <!-- Hero Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="/images/hero_bg_home.png" alt="Modern Home" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/60 to-transparent dark:from-navy dark:via-navy/80"></div>
+        </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 relative z-10 flex flex-col items-center text-center">
-            <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight mb-6 leading-tight drop-shadow-sm">
-                Honest Reviews for <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-orange-400">the American Home</span>
-            </h1>
-            <p class="text-lg md:text-xl text-slate-300 max-w-2xl mb-12 font-medium">We rigorously test and review top-tier home electronics, bringing you detailed specs (in inches & °F) so you buy exactly what you need.</p>
-            
-            @if($heroPost)
-                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-1 border border-white/10 text-left max-w-4xl w-full shadow-2xl hover:bg-white/15 transition duration-500 cursor-pointer group">
-                    <div class="bg-slate-900/80 rounded-xl p-6 sm:p-8 flex flex-col md:flex-row gap-6 relative overflow-hidden">
-                        <div class="absolute inset-0 bg-gradient-to-r from-rose-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                        <div class="flex-1 relative z-10">
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 mb-4 border border-rose-500/30">
-                                ⭐ Featured Read
-                            </span>
-                            <h2 class="text-3xl font-bold text-white mb-3 leading-snug group-hover:text-rose-100 transition-colors">{{ $heroPost->title }}</h2>
-                            <p class="text-slate-400 line-clamp-2 mb-2 text-sm">{{ strip_tags($heroPost->content) }}</p>
-                            
-                            <a href="#" class="inline-flex items-center text-sm font-bold text-rose-400 hover:text-rose-300 mt-4 outline-none">
-                                Read Full Review 
-                                <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                            </a>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-20 pb-32">
+            <div class="max-w-3xl space-y-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-action/20 backdrop-blur-md rounded-full border border-action/30">
+                    <span class="flex h-2 w-2 rounded-full bg-action animate-pulse"></span>
+                    <span class="text-[10px] font-black uppercase tracking-[0.2em] text-white">Expertly Curated for 2026</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight font-display tracking-tighter">
+                    Find the <span class="text-action">Best Products</span> for Your Needs
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-slate-200 font-medium max-w-2xl leading-relaxed">
+                    Stop guessing. We test, compare, and review the latest gear so you don't have to. Real experts. Honest opinions.
+                </p>
+
+                <!-- Modern Search Bar -->
+                <div class="relative max-w-2xl group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-action to-purple-600 rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                    <div class="relative flex items-center bg-white dark:bg-slate-900 rounded-3xl p-2 shadow-2xl">
+                        <div class="pl-6 pr-4">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
                         </div>
+                        <input type="text" placeholder="Search for products, categories or brands..." 
+                               class="flex-1 bg-transparent border-none focus:ring-0 text-slate-800 dark:text-white font-medium py-4 text-lg">
+                        <button class="bg-action hover:bg-action/90 text-white font-black px-8 py-4 rounded-2xl transition duration-300 shadow-lg shadow-action/30 uppercase tracking-widest text-xs hidden sm:block">
+                            Search Now
+                        </button>
                     </div>
                 </div>
-            @endif
-        </div>
-    </section>
 
-    <!-- Best Picks (Products) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="flex items-end justify-between mb-10 border-b border-slate-200 pb-4">
-            <div>
-                <h3 class="text-3xl font-extrabold text-slate-900 flex items-center gap-3">
-                    <svg class="w-8 h-8 text-yellow-500 drop-shadow-sm" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                    Top Recommended Gear
-                </h3>
-                <p class="text-slate-500 mt-2 font-medium">Our current top picks that deliver the best value and performance.</p>
-            </div>
-            <a href="#" class="hidden md:flex items-center text-sm font-bold text-rose-600 hover:text-rose-700 transition">
-                View All Categories <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-            </a>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            @foreach($featuredProducts as $product)
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/60 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col h-full">
-                    <div class="h-56 bg-gradient-to-b from-slate-50 to-slate-100 flex items-center justify-center p-6 relative border-b border-slate-100">
-                        <!-- Mock Image Placeholder -->
-                        <div class="text-slate-300 text-6xl group-hover:scale-110 transition-transform duration-500 drop-shadow-md">📦</div>
-                        @if($product->is_fba)
-                            <span class="absolute top-3 right-3 bg-indigo-600 text-white text-[10px] font-bold px-2.5 py-1 rounded shadow-sm uppercase tracking-wider backdrop-blur-sm">ClicBits Exclusive</span>
-                        @endif
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col relative">
-                        <!-- Decorative top gradient line -->
-                        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-rose-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                        
-                        <span class="text-[11px] font-bold text-rose-600 mb-1.5 uppercase tracking-wider">
-                            {{ $product->categories->first()?->name ?? 'Gear' }}
+                <div class="flex flex-wrap gap-8 items-center pt-4">
+                    <button class="group flex items-center gap-3 text-white font-bold hover:text-action transition duration-300">
+                        <span class="flex items-center justify-center w-12 h-12 rounded-full border-2 border-white/30 group-hover:border-action transition">
+                            <i class="fa-solid fa-play"></i>
                         </span>
-                        <h4 class="font-bold text-slate-900 text-[1.1rem] leading-tight mb-2 group-hover:text-rose-600 transition-colors">{{ $product->name }}</h4>
-                        <p class="text-sm text-slate-500 mb-6 line-clamp-2 leading-relaxed">{{ $product->description }}</p>
-                        
-                        <div class="mt-auto pt-4 border-t border-slate-50 border-dashed">
-                            @if($link = $product->affiliateLinks->first())
-                                <a href="{{ $link->url }}" target="_blank" rel="nofollow noopener" class="flex justify-center items-center w-full bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white font-bold py-3 px-4 rounded-xl transition duration-200 shadow-sm">
-                                    Check Latest Price on Amazon
-                                </a>
-                                <a href="{{ route('product.show', $product->slug) }}" class="block w-full text-center mt-2 text-slate-500 hover:text-rose-600 text-sm font-bold transition">
-                                    Read Full Review
-                                </a>
-                            @else
-                                <a href="{{ route('product.show', $product->slug) }}" class="block w-full text-center bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-4 rounded-xl transition">
-                                    View Details
-                                </a>
-                            @endif
+                        How we test gear
+                    </button>
+                    <div class="flex -space-x-3">
+                        @foreach(range(1,4) as $i)
+                            <img src="https://i.pravatar.cc/100?u={{ $i }}" class="w-10 h-10 rounded-full border-2 border-slate-900 shadow-xl">
+                        @endforeach
+                        <div class="w-10 h-10 rounded-full bg-action text-white text-[10px] font-black flex items-center justify-center border-2 border-slate-900 shadow-xl">
+                            10k+
                         </div>
                     </div>
+                    <span class="text-slate-300 text-sm font-medium">Trusted by over 10,000 monthly readers</span>
                 </div>
-            @endforeach
+            </div>
         </div>
     </section>
 
-    <!-- Categories Grid -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 mb-12">
-        <div class="bg-slate-900 rounded-[2.5rem] p-8 md:p-14 relative overflow-hidden shadow-2xl isolate">
-            <!-- Decorative background elements -->
-            <div class="absolute inset-0 bg-rose-500/5 mix-blend-multiply rounded-[2.5rem] pointer-events-none -z-10"></div>
-            <div class="absolute -bottom-48 -left-48 w-96 h-96 bg-indigo-500 rounded-full mix-blend-plus-lighter filter blur-3xl opacity-20 pointer-events-none -z-10"></div>
-            
-            <div class="text-left mb-12 md:flex md:items-end md:justify-between border-b border-slate-800 pb-8">
-                <div>
-                    <h3 class="text-3xl md:text-4xl font-extrabold text-white mb-3">Browse by Category</h3>
-                    <p class="text-slate-400 max-w-2xl text-lg font-medium">Find exactly what you need organized by room and utility.</p>
-                </div>
+    <!-- Categories Grid Section -->
+    <section class="py-24 bg-slate-50 dark:bg-navy/50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 space-y-4">
+                <span class="text-action font-black text-xs uppercase tracking-[0.4em] italic">Explore by Category</span>
+                <h2 class="text-4xl md:text-6xl font-black text-slate-900 dark:text-white font-display tracking-tight">Smart Solutions for <span class="text-action">Every Room</span></h2>
             </div>
-            
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-                @foreach($categories as $category)
-                    <a href="#" class="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 hover:bg-slate-800 hover:border-slate-600 rounded-2xl p-6 transition-all duration-300 group">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="w-12 h-12 bg-slate-700/50 rounded-xl flex items-center justify-center text-rose-400 group-hover:bg-rose-500 group-hover:text-white transition-colors duration-300 shadow-inner">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                            </div>
-                            <span class="text-xs font-bold text-slate-500 bg-slate-900/50 px-2 py-1 rounded-md">{{ $category->posts_count }}</span>
-                        </div>
-                        <h4 class="font-bold text-slate-200 text-lg group-hover:text-white transition-colors">{{ $category->name }}</h4>
-                    </a>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                @php
+                    $fixedCats = [
+                        ['name' => 'Electronics', 'icon' => 'fa-laptop-code', 'color' => 'blue'],
+                        ['name' => 'Kitchen', 'icon' => 'fa-utensils', 'color' => 'orange'],
+                        ['name' => 'Fitness', 'icon' => 'fa-dumbbell', 'color' => 'green'],
+                        ['name' => 'Home Office', 'icon' => 'fa-desk', 'color' => 'purple'],
+                        ['name' => 'Outdoors', 'icon' => 'fa-mountain-sun', 'color' => 'emerald'],
+                        ['name' => 'Smart Home', 'icon' => 'fa-house-signal', 'color' => 'cyan']
+                    ];
+                @endphp
+
+                @foreach($fixedCats as $cat)
+                <a href="#" class="group flex flex-col items-center p-8 bg-white dark:bg-white/5 rounded-[2.5rem] border border-slate-200 dark:border-white/5 shadow-sm hover:shadow-xl hover:border-action/30 transition-all duration-500 hover:-translate-y-2">
+                    <div class="w-16 h-16 rounded-2xl bg-{{ $cat['color'] }}-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid {{ $cat['icon'] }} text-2xl text-{{ $cat['color'] }}-500"></i>
+                    </div>
+                    <span class="text-sm font-black text-slate-800 dark:text-white uppercase tracking-widest text-center">{{ $cat['name'] }}</span>
+                </a>
                 @endforeach
             </div>
         </div>
     </section>
+
+    <!-- Trending Products Section -->
+    <section class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div class="space-y-4">
+                <span class="text-action font-black text-xs uppercase tracking-[0.4em] italic">Hot Right Now</span>
+                <h2 class="text-4xl md:text-6xl font-black text-slate-900 dark:text-white font-display tracking-tight">Trending <span class="text-action">Affiliate</span> Mini-Reviews</h2>
+            </div>
+            <a href="#" class="inline-flex items-center gap-3 bg-slate-900 dark:bg-white/10 text-white font-black px-8 py-4 rounded-2xl hover:bg-action transition duration-300 uppercase tracking-widest text-xs">
+                View All Products
+                <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            @foreach($latestProducts as $prod)
+            <a href="{{ route('product.show', $prod->slug) }}" class="group relative flex flex-col bg-white dark:bg-navy rounded-[3rem] border border-slate-100 dark:border-white/5 shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden">
+                <!-- Image Container -->
+                <div class="relative h-64 overflow-hidden p-4">
+                    <img src="{{ $prod->featured_image_url }}" alt="{{ $prod->name }}" 
+                         class="w-full h-full object-cover rounded-[2.5rem] group-hover:scale-110 transition duration-700">
+                    <div class="absolute top-8 left-8">
+                        <div class="bg-action/90 backdrop-blur-md text-white text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest shadow-lg">
+                            Rating: {{ number_format($prod->rating, 1) }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-8 pb-8 flex-grow flex flex-col space-y-4">
+                    <h3 class="text-xl font-black text-slate-900 dark:text-white line-clamp-2 leading-tight">
+                        {{ $prod->name }}
+                    </h3>
+                    
+                    <div class="flex items-center gap-1 text-amber-500">
+                        @for($i=1; $i<=5; $i++)
+                            <i class="fa-solid fa-star text-xs"></i>
+                        @endfor
+                    </div>
+
+                    <p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 font-medium leading-relaxed italic">
+                        {{ $prod->short_description }}
+                    </p>
+
+                    <div class="pt-4 mt-auto">
+                        <object>
+                            <a href="{{ $prod->amazon_link }}" target="_blank" rel="nofollow sponsored" 
+                               class="w-full flex items-center justify-center gap-3 bg-orange-500 hover:bg-orange-600 text-white font-black py-4 rounded-2xl shadow-lg shadow-orange-500/20 transition duration-300 uppercase tracking-widest text-[10px]">
+                                Buy on Amazon
+                                <i class="fa-brands fa-amazon text-lg"></i>
+                            </a>
+                        </object>
+                    </div>
+                </div>
+            </a>
+            @endforeach
+        </div>
+    </section>
+
+    <!-- Latest Blogs Section -->
+    <section class="py-24 bg-slate-900 dark:bg-black/40 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 space-y-4">
+                <span class="text-action font-black text-xs uppercase tracking-[0.4em] italic">Knowledge Base</span>
+                <h2 class="text-4xl md:text-6xl font-black font-display tracking-tight">Latest <span class="text-action">Guides</span> & Insights</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                @foreach($latestPosts as $post)
+                <a href="#" class="group relative flex flex-col bg-white/5 rounded-[3rem] border border-white/10 overflow-hidden hover:bg-white/10 transition duration-500">
+                    <div class="h-64 relative overflow-hidden">
+                        <img src="{{ $post->featured_image ?? 'https://source.unsplash.com/random/800x600?tech' }}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60"></div>
+                        <div class="absolute bottom-6 left-8">
+                            <span class="text-xs font-black uppercase text-action tracking-widest">{{ $post->categories->first()->name ?? 'Uncategorized' }}</span>
+                        </div>
+                    </div>
+                    <div class="p-8 space-y-4">
+                        <div class="flex items-center gap-4 text-[10px] uppercase font-bold text-slate-400 tracking-widest">
+                            <span>{{ $post->published_at?->format('M d, Y') ?? 'April 2026' }}</span>
+                            <span class="w-1 h-1 bg-white/20 rounded-full"></span>
+                            <span>{{ $post->author->name ?? 'Admin' }}</span>
+                        </div>
+                        <h3 class="text-2xl font-black leading-tight group-hover:text-action transition">
+                            {{ $post->title }}
+                        </h3>
+                        <p class="text-slate-400 text-sm line-clamp-3 leading-relaxed">
+                            {{ Str::limit(strip_tags($post->description ?? $post->content), 120) }}
+                        </p>
+                    </div>
+                </a>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Trust Us Section -->
+    <section class="py-24 bg-white dark:bg-navy">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="relative">
+                    <div class="absolute -top-10 -left-10 w-40 h-40 bg-action/20 rounded-full blur-3xl"></div>
+                    <div class="relative bg-slate-50 dark:bg-white/5 rounded-[4rem] p-12 border border-slate-200 dark:border-white/5">
+                        <div class="space-y-12">
+                            <div class="flex gap-6">
+                                <div class="w-16 h-16 rounded-2xl bg-action text-white flex items-center justify-center shrink-0 shadow-lg shadow-action/30">
+                                    <i class="fa-solid fa-microscope text-2xl"></i>
+                                </div>
+                                <div class="space-y-2">
+                                    <h4 class="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Expert Reviews</h4>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Our team spent over 500 hours testing these products in real-world scenarios to ensure they perform as promised.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6">
+                                <div class="w-16 h-16 rounded-2xl bg-orange-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-orange-500/30">
+                                    <i class="fa-solid fa-scale-balanced text-2xl"></i>
+                                </div>
+                                <div class="space-y-2">
+                                    <h4 class="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Honest Opinions</h4>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">We don't accept free products for reviews. Our findings are unbiased and focused on what's best for you.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6">
+                                <div class="w-16 h-16 rounded-2xl bg-blue-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-blue-500/30">
+                                    <i class="fa-solid fa-arrows-rotate text-2xl"></i>
+                                </div>
+                                <div class="space-y-2">
+                                    <h4 class="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Updated Content</h4>
+                                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">The consumer tech world moves fast. We update our lists monthly to reflect price changes and new releases.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+                    <span class="text-action font-black text-xs uppercase tracking-[0.4em] italic">Our Promise</span>
+                    <h2 class="text-5xl md:text-7xl font-black text-slate-900 dark:text-white font-display tracking-tight leading-tight">We do the <span class="text-action">homework</span>. You get the results.</h2>
+                    <p class="text-xl text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                        At {{ $settings['site_name'] ?? 'ClicBits' }}, we believe that buying for your home should be exciting, not exhausting. Our goal is to filter out the noise and present only the gear that truly adds value to your life.
+                    </p>
+                    <div class="pt-4">
+                        <a href="#" class="inline-flex items-center gap-4 text-action font-black uppercase tracking-widest text-sm hover:translate-x-2 transition duration-300">
+                            Learn more about our mission
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative rounded-[4rem] overflow-hidden bg-action px-8 py-24 text-center">
+            <div class="absolute inset-0 bg-gradient-to-br from-action via-purple-600 to-indigo-700"></div>
+            <div class="relative z-10 max-w-3xl mx-auto space-y-10">
+                <h2 class="text-4xl md:text-6xl font-black text-white font-display tracking-tight leading-tight">Ready to find your next favorite thing?</h2>
+                <p class="text-xl text-white/80 font-medium leading-relaxed">
+                    Join over 50,000 smart homeowners who trust our recommendations. Start exploring our latest reviews today.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="#" class="bg-white text-action font-black px-10 py-6 rounded-2xl shadow-2xl hover:scale-105 transition duration-300 uppercase tracking-widest text-xs">
+                        Start Exploring Now
+                    </a>
+                    <a href="#" class="bg-slate-900/20 backdrop-blur-md border border-white/30 text-white font-black px-10 py-6 rounded-2xl hover:bg-white/10 transition duration-300 uppercase tracking-widest text-xs">
+                        Sign up for Newsletter
+                    </a>
+                </div>
+            </div>
+            <!-- Decorative Elements -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-black/10 rounded-full blur-3xl"></div>
+        </div>
+    </section>
+
+</div>
+
+<style>
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+</style>
 @endsection
