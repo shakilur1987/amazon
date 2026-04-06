@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\SettingController;
 
 // Public Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/api/products', [App\Http\Controllers\Api\ProductApiController::class, 'index'])->name('api.products');
 Route::get('/product/{slug}', [ProductController::class, 'show'])->name('product.show');
 
 // Blog Routes

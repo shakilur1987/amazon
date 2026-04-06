@@ -29,7 +29,7 @@ class Product extends Model
         'name', 'status', 'slug', 'description', 'specifications',
         'featured_image_url', 'featured_image_id', 'is_fba', 'is_featured',
         'brand', 'asin', 'short_description', 'full_description',
-        'key_features', 'pros', 'cons', 'rating', 'verdict', 'image_prompt', 'amazon_url',
+        'key_features', 'pros', 'cons', 'rating', 'price', 'verdict', 'image_prompt', 'amazon_url',
         'performance_score', 'value_score', 'design_score'
     ];
 

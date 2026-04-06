@@ -46,10 +46,10 @@ class MediaController extends Controller
                 $counter++;
             }
 
-            // 4. WebP Processing & Compression
+            // 4. WebP Processing & Compression (Performance Optimized)
             $manager = new ImageManager(new Driver());
             $image = $manager->read($file);
-            $image->scaleDown(width: 1200);
+            $image->scaleDown(width: 1440);
             $encoded = $image->toWebp(quality: 80);
 
             // 5. Store to Disk

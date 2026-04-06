@@ -13,6 +13,9 @@
         <link rel="icon" type="image/x-icon" href="{{ $settings['favicon'] }}">
     @endif
 
+    <!-- Preload Critical Hero Asset -->
+    <link rel="preload" as="image" href="/images/watch_hero.webp" type="image/webp">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -57,9 +60,11 @@
                 <!-- Right Nav -->
                 <div class="flex items-center gap-6 shrink-0">
                     <nav class="hidden md:flex items-center gap-8">
-                        <a href="{{ route('home') }}" class="text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-action transition uppercase tracking-widest">Home</a>
-                        <a href="{{ route('blog.index') }}" class="text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-action transition uppercase tracking-widest">Blog</a>
-                        <a href="{{ route('reviews.index') }}" class="text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-action transition uppercase tracking-widest">Reviews</a>
+                        <a href="{{ route('home') }}" class="text-xs font-black text-slate-800 dark:text-white hover:text-gold transition uppercase tracking-widest">Home</a>
+                        <a href="#" class="text-xs font-black text-slate-600 dark:text-slate-400 hover:text-gold transition uppercase tracking-widest">Best Picks</a>
+                        <a href="#" class="text-xs font-black text-slate-600 dark:text-slate-400 hover:text-gold transition uppercase tracking-widest">Comparisons</a>
+                        <a href="{{ route('reviews.index') }}" class="text-xs font-black text-slate-600 dark:text-slate-400 hover:text-gold transition uppercase tracking-widest">Reviews</a>
+                        <a href="#" class="text-xs font-black text-slate-600 dark:text-slate-400 hover:text-gold transition uppercase tracking-widest">Buying Guide</a>
                     </nav>
 
                     <!-- Categories Dropdown -->

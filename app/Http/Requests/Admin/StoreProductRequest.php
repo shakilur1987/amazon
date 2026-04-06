@@ -42,7 +42,7 @@ class StoreProductRequest extends FormRequest
             'is_fba' => 'sometimes|boolean',
             'short_description' => 'nullable|string|max:1000',
             'full_description' => 'nullable|string',
-            'featured_image_url' => 'nullable|string|max:2048', 
+            'featured_image_url' => 'nullable|string|regex:/\.(webp|jpg|jpeg|png)$|^https:\/\/images\.unsplash\.com\//', 
             'featured_image_id' => 'nullable|exists:media,id',
             'gallery_ids' => 'nullable|array',
             'gallery_ids.*' => 'exists:media,id',
